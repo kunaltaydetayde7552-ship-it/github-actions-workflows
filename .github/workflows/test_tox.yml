@@ -53,6 +53,16 @@ jobs:
       pytest: false
       timeout-minutes: 2
 
+  # Regression fixture: duplicate toxenv/os names must still receive distinct
+  # default concurrency identities in the reusable workflow.
+  test_concurrency_duplicate_names:
+    uses: $/.github/workflows/tox.yml
+    with:
+      envs: |
+        - linux: py311-inputs
+        - linux: py311-inputs
+      pytest: false
+
   test_default_python:
     uses: $/.github/workflows/tox.yml
     with:

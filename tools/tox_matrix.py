@@ -142,12 +142,14 @@ def load_tox_targets(
                     toxenv, expanded_toxenv
                 )
                 expanded_matrix_item["python_version"] = python_version
+                expanded_matrix_item["matrix_id"] = len(matrix["include"])
                 matrix["include"].append(expanded_matrix_item)
         else:
             if toxenv.split("-")[0] == "py3":
                 # replace py3 with latest supported Python
                 # see https://github.com/OpenAstronomy/github-actions-workflows/issues/427
                 matrix_item["python_version"] = supported_pythons[-1]
+            matrix_item["matrix_id"] = len(matrix["include"])
             matrix["include"].append(matrix_item)
 
     # Output matrix
@@ -164,6 +166,7 @@ def get_matrix_item(env, global_libraries, global_string_parameters, runs_on, de
         "toxenv": None,
         "python_version": None,
         "name": None,
+        "matrix_id": None,
         "pytest_flag": None,
         "libraries_brew": None,
         "libraries_brew_cask": None,
