@@ -127,6 +127,11 @@ on:
         required: false
         default: '.'
         type: string
+      concurrency-group:
+        description: Optional concurrency group prefix for each tox matrix job
+        required: false
+        default: ''
+        type: string
     secrets:
       CODECOV_TOKEN:
         description: Codecov upload token
@@ -186,6 +191,11 @@ jobs:
     needs: [envs]
     runs-on: ${{ matrix.os }}
     timeout-minutes: ${{ matrix.timeout-minutes }}
+    concurrency:
+      # Keep matrix jobs independent by default; a supplied group coordinates
+      # the same tox environment across reusable-workflow invocations.
+      group: ${{ inputs.concurrency-group != '' && format('{0}-{1}', inputs.concurrency-group, matrix.name) || format('{0}-{1}', github.run_id, matrix.name) }}
+      cancel-in-progress: ${{ inputs.concurrency-group != '' }}
     strategy:
       fail-fast: ${{ inputs.fail-fast }}
       matrix: ${{fromJSON(needs.envs.outputs.matrix)}}

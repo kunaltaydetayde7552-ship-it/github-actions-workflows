@@ -25,6 +25,7 @@ jobs:
   test_pyos:
     uses: $/.github/workflows/tox.yml
     with:
+      concurrency-group: test-pyos
       envs: |
         - linux: py314-inputs-linux
           python-version: 3.14.5
